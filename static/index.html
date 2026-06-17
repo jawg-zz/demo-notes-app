@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Notes</h1>
+      <button class="btn btn-primary" id="newNoteBtn">+ New Note</button>
+    </header>
+
+    <div class="notes-grid" id="notesGrid"></div>
+
+    <!-- Create/Edit Modal -->
+    <div class="modal-overlay" id="modal">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="modalTitle">New Note</h2>
+          <button class="btn-close" id="modalClose">&times;</button>
+        </div>
+        <form id="noteForm">
+          <div class="form-group">
+            <label for="titleInput">Title</label>
+            <input type="text" id="titleInput" placeholder="Note title..." required autofocus>
+          </div>
+          <div class="form-group">
+            <label for="contentInput">Content</label>
+            <textarea id="contentInput" placeholder="Write something..." rows="6" required></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="modalCancel">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="modalSave">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+      <div class="modal modal-sm">
+        <div class="modal-header">
+          <h2>Delete Note</h2>
+          <button class="btn-close" id="deleteClose">&times;</button>
+        </div>
+        <p class="delete-text">Are you sure you want to delete <strong id="deleteTitle"></strong>?</p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="deleteCancel">Cancel</button>
+          <button class="btn btn-danger" id="deleteConfirm">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
